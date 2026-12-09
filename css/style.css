@@ -847,7 +847,6 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
   .about-cross { font-size: 48px; }
 
   .merit-title { padding: 0 8px; background: linear-gradient(transparent calc(100% - 12px), var(--color-yellow) 0); }
-  .merit-text br { display: none; }
 
   .profile { flex-direction: column; gap: var(--spacing-32); }
 
@@ -865,11 +864,9 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
   .free-box-label { font-size: 20px; letter-spacing: 0.02em; }   /* 保留（今の大きさのまま） */
   .plan-tag { font-size: 20px; }      /* 保留：「初回お試し利用」と同じ大きさ */
   .plan-time { font-size: 16px; }     /* 保留（今の大きさのまま） */
-  .price-note br { display: none; }
 
   .step-title { height: auto; padding: 12px var(--spacing-16); border-radius: 20px 20px 0 0; }
   .step-text { padding: var(--spacing-24); }
-  .step-text br { display: none; }
 
   .cta-inner { left: 0; }
   .cta-person { display: none; }
