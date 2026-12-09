@@ -170,7 +170,7 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
 .hero-copy {
   position: absolute;
   left: 744px;
-  top: 88px;
+  top: var(--spacing-24);   /* 冒頭の余白24px（ユーザー指定） */
   width: 520px;
   font-family: var(--font-title);
   font-size: 44px;          /* 保留：キービジュアル（Figmaのまま） */
@@ -251,7 +251,7 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
    3つの特徴（丸）
    ========================================================= */
 .features {
-  padding: var(--spacing-64) var(--gutter) var(--space-section-y);
+  padding: var(--spacing-24) var(--gutter) var(--space-section-y);   /* 3つの○の上24px（ユーザー指定） */
 }
 .feature-list {
   display: flex;
@@ -279,7 +279,7 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
 .notes {
   width: fit-content;
   max-width: 100%;
-  margin: var(--spacing-32) auto 0;
+  margin: var(--spacing-24) auto 0;   /* 3つの○の下24px（ユーザー指定） */
   font-size: var(--ts-note-size);
   line-height: var(--ts-note-lh);
   letter-spacing: var(--ts-note-ls);
@@ -368,6 +368,7 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
   font-weight: 900;
   line-height: 1;
 }
+.about-cards-sp { display: none; }   /* スマホだけで表示（下の767px以下を参照） */
 .about-cross {
   width: 48px;                                          /* カード間80px＝16＋48＋16 */
   font-family: var(--font-title);
@@ -815,7 +816,7 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: var(--spacing-48) var(--gutter) 0;
+    padding: var(--spacing-24) var(--gutter) 0;   /* 冒頭の余白24px */
   }
   .hero-copy { position: static; width: auto; }
   .hero-art { position: relative; left: auto; top: auto; margin-top: var(--spacing-24); }
@@ -827,9 +828,7 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
    スマホ（〜767px）
    ========================================================= */
 @media (max-width: 767px) {
-  .hero-inner { padding-top: var(--spacing-24); }   /* 冒頭の余白（DADSの実例：上部バー→h1 16px。バーがない分を足して24px） */
   .hero-copy { font-size: 28px; }   /* 保留：キービジュアル */
-  .features { padding-top: var(--space-section-y); } /* 3つの○の上＝セクションの上（40px） */
   .hero-art { zoom: 0.6; }
   .hero-brand { zoom: 0.55; }
 
@@ -842,7 +841,9 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
   .about-heading .nook { font-size: 40px; }
   .about-heading { font-size: 28px; }   /* 保留：大きなデザイン要素 */
   .about-heading .kana { font-size: 16px; }
-  .about-cards { flex-direction: column; gap: var(--spacing-8); margin-top: var(--spacing-40); }
+  /* カードはPCと同じ2カラムの画像で見せる（images/about-cards.png。作り方は _capture/README.md） */
+  .about-cards { display: none; }
+  .about-cards-sp { display: block; width: 100%; height: auto; margin-top: var(--spacing-40); }
   .about-card { width: 100%; max-width: 360px; padding: var(--spacing-24) 12px; }
   .about-card-img { margin-top: var(--spacing-24); }
   .about-card-kana { margin-top: var(--spacing-16); font-size: 16px; }
@@ -874,7 +875,7 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
   .step-title { height: auto; padding: 12px var(--spacing-16); border-radius: 20px 20px 0 0; }
   .step-text { padding: var(--spacing-24); }
 
-  .cta { padding-top: var(--space-section-y); padding-bottom: var(--space-section-y); }   /* 予約エリアの上下＝セクションの上下（40px） */
+  .cta { padding-top: var(--spacing-24); padding-bottom: var(--spacing-24); }   /* 予約エリアの上下24px（ユーザー指定） */
   .cta-inner { left: 0; }
   .cta-person { display: none; }
   .btn-reserve { gap: var(--spacing-16); height: 64px; padding: 0 var(--spacing-32) 0 var(--spacing-8); }

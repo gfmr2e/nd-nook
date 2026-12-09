@@ -1,0 +1,8 @@
+/* カード部分（PCで 800×536）だけを、セクションと同じ黄色の背景で描画する */
+.capture {
+  width: 800px;
+  height: 536px;
+  overflow: hidden;
+  background: var(--color-bg-soft);
+}
+.capture .about-cards { margin-top: 0; }
