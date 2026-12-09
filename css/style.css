@@ -26,7 +26,8 @@
   --ts-h3-size: 24px;   --ts-h3-lh: 1.5;   --ts-h3-ls: 0.02em;   /* h3   Std-24B-150 */
   --ts-h4-size: 20px;   --ts-h4-lh: 1.5;   --ts-h4-ls: 0.02em;   /* h4   Std-20B-150 */
   --ts-body-size: 17px; --ts-body-lh: 1.7; --ts-body-ls: 0.02em; /* 本文 Std-17N-170 */
-  --ts-note-size: 16px; --ts-note-lh: 1.7; --ts-note-ls: 0.02em; /* 注釈 Std-16N-170 */
+  /* 例外（ユーザー判断）：※から始まる注釈は、PC・スマホともすべて14px */
+  --ts-note-size: 14px; --ts-note-lh: 1.5; --ts-note-ls: 0;
   /* 例外（ユーザー判断）：フッターのリンクとコピーライトは、本文と同じ大きさだと違和感があるため PC・スマホとも14px */
   --ts-footer-size: 14px; --ts-footer-lh: 1.5; --ts-footer-ls: 0.02em;
   /* h1 は 45px / 1.4 / 0（スマホ 28px / 1.5 / 1%）だが、ND nook の h1 はロゴ（保留）のため未使用 */
@@ -72,8 +73,6 @@
     --ts-h3-size: 22px;   --ts-h3-lh: 1.5;   --ts-h3-ls: 0.02em;   /* Std-22B-150 */
     --ts-h4-size: 18px;   --ts-h4-lh: 1.6;   --ts-h4-ls: 0.02em;   /* Std-18B-160 */
     --ts-body-size: 16px; --ts-body-lh: 1.7; --ts-body-ls: 0.02em; /* Std-16N-170 */
-    /* 例外（ユーザー判断）：※つきの注釈は、DADSに反するがスマホは14pxのまま */
-    --ts-note-size: 14px; --ts-note-lh: 1.5; --ts-note-ls: 0;
     --radius-card: 24px;
     --space-section-y: var(--spacing-40);
     --space-h3-before: var(--spacing-32);
@@ -669,7 +668,7 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
 .cta-inner {
   position: relative;
   left: -99px;            /* 右のイラスト分、左に寄せる（Figma準拠） */
-  width: 512px;
+  width: 560px;           /* 見出し（h2・32px）がPCで1行に収まる幅 */
   max-width: 100%;
   margin: 0 auto;
 }
