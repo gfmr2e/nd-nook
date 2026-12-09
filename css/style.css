@@ -26,7 +26,9 @@
   --ts-h3-size: 24px;   --ts-h3-lh: 1.5;   --ts-h3-ls: 0.02em;   /* h3   Std-24B-150 */
   --ts-h4-size: 20px;   --ts-h4-lh: 1.5;   --ts-h4-ls: 0.02em;   /* h4   Std-20B-150 */
   --ts-body-size: 17px; --ts-body-lh: 1.7; --ts-body-ls: 0.02em; /* 本文 Std-17N-170 */
-  --ts-note-size: 16px; --ts-note-lh: 1.7; --ts-note-ls: 0.02em; /* 注釈・コピーライト Std-16N-170 */
+  --ts-note-size: 16px; --ts-note-lh: 1.7; --ts-note-ls: 0.02em; /* 注釈 Std-16N-170 */
+  /* 例外（ユーザー判断）：フッターのリンクとコピーライトは、本文と同じ大きさだと違和感があるため PC・スマホとも14px */
+  --ts-footer-size: 14px; --ts-footer-lh: 1.5; --ts-footer-ls: 0.02em;
   /* h1 は 45px / 1.4 / 0（スマホ 28px / 1.5 / 1%）だが、ND nook の h1 はロゴ（保留）のため未使用 */
 
   /* --- 余白スケール（DADS：8pxの倍数） --- */
@@ -42,7 +44,8 @@
   /* --- レイアウト --- */
   --content-width: 800px;
   --gutter: var(--spacing-16);       /* 左右余白（DADS：スマホ16px） */
-  --list-indent: var(--spacing-32);  /* 箇条書き1段あたりのインデント */
+  --list-indent: var(--spacing-32);  /* 箇条書きの字下げ（DADSの実例：PC・スマホとも32px） */
+  --list-gap: var(--spacing-8);      /* 箇条書きの項目の間（DADSの実例：8px） */
   --radius-card: 40px;
 
   /* --- 見出しの前後・段落の余白（DADSの実例ページの値） --- */
@@ -69,9 +72,8 @@
     --ts-h3-size: 22px;   --ts-h3-lh: 1.5;   --ts-h3-ls: 0.02em;   /* Std-22B-150 */
     --ts-h4-size: 18px;   --ts-h4-lh: 1.6;   --ts-h4-ls: 0.02em;   /* Std-18B-160 */
     --ts-body-size: 16px; --ts-body-lh: 1.7; --ts-body-ls: 0.02em; /* Std-16N-170 */
-    /* 例外（ユーザー判断）：※つきの注釈とコピーライトは、DADSに反するがスマホは14pxのまま */
+    /* 例外（ユーザー判断）：※つきの注釈は、DADSに反するがスマホは14pxのまま */
     --ts-note-size: 14px; --ts-note-lh: 1.5; --ts-note-ls: 0;
-    --list-indent: var(--spacing-24);
     --radius-card: 24px;
     --space-section-y: var(--spacing-40);
     --space-h3-before: var(--spacing-32);
@@ -118,7 +120,8 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
   margin-bottom: var(--space-h2-after);
 }
 
-.section-heading .phrase { display: inline-block; }  /* 折り返すときは句切れ単位で */
+.section-heading .phrase,
+.cta-title .phrase { display: inline-block; }  /* 折り返すときは句切れ単位で */
 
 .container {
   width: 100%;
@@ -492,7 +495,7 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
   margin-bottom: var(--space-h3-after);
 }
 .cannot-title:not(:first-child) { margin-top: var(--space-h3-before); }
-.cannot .list { padding-left: calc(var(--list-indent) + var(--spacing-40)); }
+.cannot .list { padding-left: var(--list-indent); }
 
 /* =========================================================
    ご利用料金
@@ -740,6 +743,8 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
   padding-left: var(--list-indent);
 }
 .list .list { padding-left: var(--list-indent); }
+.list li + li,
+.list .list { margin-top: var(--list-gap); }   /* 項目の間・入れ子の箇条書きの前 */
 .sub-title {                      /* h4 */
   font-size: var(--ts-h4-size);
   font-weight: 700;
@@ -748,7 +753,6 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
   margin-bottom: var(--space-h4-after);
 }
 .list + .sub-title { margin-top: var(--space-h4-before); }
-.list--deep { padding-left: calc(var(--list-indent) * 2); }
 
 /* =========================================================
    フッター
@@ -764,9 +768,9 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
   justify-content: center;
   column-gap: var(--space-nav-gap);
   row-gap: var(--spacing-8);
-  font-size: var(--ts-body-size);
-  line-height: var(--ts-body-lh);
-  letter-spacing: var(--ts-body-ls);
+  font-size: var(--ts-footer-size);
+  line-height: var(--ts-footer-lh);
+  letter-spacing: var(--ts-footer-ls);
 }
 .footer-nav ul {
   display: flex;
@@ -793,9 +797,9 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
 }
 .copyright {
   margin-top: var(--space-illust-to-copy);
-  font-size: var(--ts-note-size);
-  line-height: var(--ts-note-lh);
-  letter-spacing: var(--ts-note-ls);
+  font-size: var(--ts-footer-size);
+  line-height: var(--ts-footer-lh);
+  letter-spacing: var(--ts-footer-ls);
 }
 
 /* =========================================================
@@ -848,7 +852,6 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
 
   .profile { flex-direction: column; gap: var(--spacing-32); }
 
-  .cannot .list { padding-left: var(--list-indent); }
 
   .free-box { height: auto; padding: var(--spacing-24); gap: var(--spacing-16); }
   .free-box-label { white-space: nowrap; }
