@@ -827,7 +827,9 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
    スマホ（〜767px）
    ========================================================= */
 @media (max-width: 767px) {
+  .hero-inner { padding-top: var(--spacing-24); }   /* 冒頭の余白（DADSの実例：上部バー→h1 16px。バーがない分を足して24px） */
   .hero-copy { font-size: 28px; }   /* 保留：キービジュアル */
+  .features { padding-top: var(--space-section-y); } /* 3つの○の上＝セクションの上（40px） */
   .hero-art { zoom: 0.6; }
   .hero-brand { zoom: 0.55; }
 
@@ -862,7 +864,8 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
      中身の幅に合わせたグリッドで、いちばん広い初回の枠に他が揃う */
   .price-body { display: grid; width: fit-content; max-width: 100%; margin: 0 auto; }
   .plan-heading { width: 0; min-width: 100%; }     /* 見出しは枠の幅を広げない */
-  .plan-list { flex-direction: column; gap: var(--spacing-24); }
+  .plan-list { flex-direction: column; gap: var(--spacing-16); }
+  .plan { height: auto; padding-bottom: var(--spacing-24); }   /* 高さを中身に合わせ、価格の下は枠の内側24px */
   .plan { width: auto; }
   .free-box-label { font-size: 20px; letter-spacing: 0.02em; }   /* 保留（今の大きさのまま） */
   .plan-tag { font-size: 20px; }      /* 保留：「初回お試し利用」と同じ大きさ */
@@ -871,6 +874,7 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
   .step-title { height: auto; padding: 12px var(--spacing-16); border-radius: 20px 20px 0 0; }
   .step-text { padding: var(--spacing-24); }
 
+  .cta { padding-top: var(--space-section-y); padding-bottom: var(--space-section-y); }   /* 予約エリアの上下＝セクションの上下（40px） */
   .cta-inner { left: 0; }
   .cta-person { display: none; }
   .btn-reserve { gap: var(--spacing-16); height: 64px; padding: 0 var(--spacing-32) 0 var(--spacing-8); }
