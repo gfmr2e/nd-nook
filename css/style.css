@@ -170,7 +170,7 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
 .hero-copy {
   position: absolute;
   left: 744px;
-  top: var(--spacing-24);   /* 冒頭の余白24px（ユーザー指定） */
+  top: 88px;                /* 冒頭の余白（PCはFigmaどおり88px：ユーザー指定） */
   width: 520px;
   font-family: var(--font-title);
   font-size: 44px;          /* 保留：キービジュアル（Figmaのまま） */
@@ -816,7 +816,7 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: var(--spacing-24) var(--gutter) 0;   /* 冒頭の余白24px */
+    padding: var(--spacing-48) var(--gutter) 0;   /* 冒頭の余白（タブレット。前回の24px変更を元に戻した） */
   }
   .hero-copy { position: static; width: auto; }
   .hero-art { position: relative; left: auto; top: auto; margin-top: var(--spacing-24); }
@@ -828,6 +828,7 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
    スマホ（〜767px）
    ========================================================= */
 @media (max-width: 767px) {
+  .hero-inner { padding-top: var(--spacing-24); }   /* 冒頭の余白24px（ユーザー指定） */
   .hero-copy { font-size: 28px; }   /* 保留：キービジュアル */
   .hero-art { zoom: 0.6; }
   .hero-brand { zoom: 0.55; }
@@ -852,7 +853,9 @@ a { color: var(--color-accent); font-weight: 700; text-decoration: underline; }
 
   .merit-text,
   .price-note { text-align: left; }   /* スマホのみ左揃え（短い行の違和感を減らす） */
-  .merit-title { padding: 0 8px; background: linear-gradient(transparent calc(100% - 12px), var(--color-yellow) 0); }
+  .features { padding-top: var(--spacing-16); }      /* 3つの○の上16px（ユーザー指定） */
+  .notes { margin-top: var(--spacing-16); }           /* 3つの○の下16px（ユーザー指定） */
+  .merit-title { font-size: 20px; padding: 0 8px;     /* 例外（ユーザー指定）：h3だがスマホは20px */ background: linear-gradient(transparent calc(100% - 12px), var(--color-yellow) 0); }
 
   .profile { flex-direction: column; gap: var(--spacing-32); }
 
